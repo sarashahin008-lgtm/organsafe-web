@@ -1,0 +1,2050 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OrganSafe+ | 3D Cold-Chain CAD &amp; Thermal Simulation Studio</title>
+    <style>
+        :root {
+            --bg-main: #06080e;
+            --bg-side: #0b0f19;
+            --bg-card: #101624;
+            --bg-card-alt: #151d2f;
+            --border: #1e293b;
+            --cyan: #22d3ee;
+            --emerald: #10b981;
+            --amber: #f59e0b;
+            --rose: #f43f5e;
+            --violet: #a78bfa;
+            --text: #f1f5f9;
+            --muted: #8b9bb4;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background: var(--bg-main);
+            color: var(--text);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+        }
+
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #070a12;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #26334a;
+            border-radius: 4px;
+        }
+
+            ::-webkit-scrollbar-thumb:hover {
+                background: #38bdf8;
+            }
+        /* SIDEBAR */
+        .sidebar {
+            width: 305px;
+            min-width: 305px;
+            background: var(--bg-side);
+            border-right: 1px solid var(--border);
+            height: 100vh;
+            overflow-y: auto;
+            padding: 12px 11px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .brand h1 {
+            font-size: 22px;
+            color: var(--cyan);
+            font-weight: 800;
+            letter-spacing: 0.4px;
+        }
+
+        .brand p {
+            font-size: 10px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.9px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 8px;
+            padding: 8px 10px;
+            font-weight: 700;
+            font-size: 12px;
+            cursor: pointer;
+            transition: 0.15s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+            .btn:hover {
+                filter: brightness(1.12);
+            }
+
+        .btn-build {
+            background: linear-gradient(135deg, #10b981, #06b6d4);
+            color: #04130f;
+            font-size: 12.5px;
+            padding: 10px;
+            width: 100%;
+        }
+
+        .btn-save {
+            background: linear-gradient(135deg, #8b5cf6, #2563eb);
+            color: #fff;
+            font-size: 12px;
+            padding: 8px 10px;
+            width: 100%;
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 6px;
+            margin-top: 6px;
+        }
+
+        .btn-blue {
+            background: #2563eb;
+            color: #fff;
+            flex: 1;
+        }
+
+        .btn-ghost {
+            background: var(--bg-card-alt);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-danger {
+            background: rgba(244,63,94,0.16);
+            color: #fb7185;
+            border: 1px solid rgba(244,63,94,0.35);
+            padding: 4px 8px;
+            font-size: 11px;
+        }
+
+        .sec-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 9px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .sec-title {
+            font-size: 11.5px;
+            font-weight: 800;
+            letter-spacing: 0.2px;
+        }
+
+        .ctrl-hdr {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: var(--muted);
+            margin-bottom: 2px;
+        }
+
+            .ctrl-hdr .val {
+                color: var(--cyan);
+                font-family: Consolas, monospace;
+                font-weight: 700;
+            }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 5px;
+            background: #1e293b;
+            border-radius: 4px;
+            outline: none;
+        }
+
+            input[type="range"]::-webkit-slider-thumb {
+                -webkit-appearance: none;
+                width: 13px;
+                height: 13px;
+                border-radius: 50%;
+                background: var(--cyan);
+                cursor: pointer;
+            }
+
+        input[type="text"], select {
+            background: #080c16;
+            color: var(--text);
+            border: 1px solid #28354b;
+            border-radius: 6px;
+            padding: 6px 8px;
+            font-size: 11.5px;
+            outline: none;
+            width: 100%;
+        }
+
+            input[type="text"]:focus {
+                border-color: var(--cyan);
+            }
+
+        .seg-group {
+            display: flex;
+            background: #080c16;
+            border-radius: 7px;
+            padding: 3px;
+            border: 1px solid var(--border);
+            gap: 3px;
+        }
+
+        .seg-btn {
+            flex: 1;
+            background: transparent;
+            color: var(--muted);
+            border: none;
+            border-radius: 5px;
+            padding: 5px 4px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+            .seg-btn.active {
+                background: var(--cyan);
+                color: #051118;
+            }
+
+        .switch-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11.5px;
+            font-weight: 600;
+        }
+
+            .switch-row input {
+                width: 15px;
+                height: 15px;
+                accent-color: var(--emerald);
+                cursor: pointer;
+            }
+        /* WORKSPACE - SCROLLABLE */
+        .workspace {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow-y: auto;
+            overflow-x: auto;
+            min-width: 0;
+        }
+
+        .topbar {
+            min-height: 46px;
+            background: var(--bg-side);
+            border-bottom: 1px solid var(--border);
+            padding: 6px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .topbar-title {
+            font-size: 14.5px;
+            font-weight: 700;
+        }
+
+        .badge {
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .badge-safe {
+            background: rgba(16,185,129,0.14);
+            color: #34d399;
+            border: 1px solid rgba(16,185,129,0.35);
+        }
+
+        .badge-alert {
+            background: rgba(244,63,94,0.16);
+            color: #fb7185;
+            border: 1px solid rgba(244,63,94,0.4);
+        }
+
+        .dash-body {
+            flex: 1;
+            padding: 9px 11px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            min-height: 0;
+        }
+        /* KPI ROW */
+        .kpi-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .kpi {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 7px 11px;
+        }
+
+        .kpi-lbl {
+            font-size: 10px;
+            color: var(--muted);
+        }
+
+        .kpi-val {
+            font-size: 18px;
+            font-weight: 800;
+            margin: 1px 0;
+        }
+
+        .kpi-sub {
+            font-size: 10px;
+            color: #cbd5e1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        /* MAIN STAGE */
+        .stage-grid {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 9px;
+            min-height: 540px;
+        }
+
+        .panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            min-height: 540px;
+        }
+        /* 3D STAGE */
+        .cad-toolbar {
+            background: var(--bg-card-alt);
+            padding: 6px 10px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .cad-toggles {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            font-size: 11px;
+            color: #cbd5e1;
+            flex-wrap: wrap;
+        }
+
+            .cad-toggles label {
+                display: flex;
+                align-items: center;
+                gap: 4px;
+                cursor: pointer;
+            }
+
+        .step-banner {
+            padding: 6px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: #0b101d;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .step-text {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--emerald);
+        }
+
+        .prog-track {
+            width: 110px;
+            height: 6px;
+            background: #1e293b;
+            border-radius: 4px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .prog-fill {
+            height: 100%;
+            width: 100%;
+            background: var(--emerald);
+            transition: width 0.25s;
+        }
+
+        .viewport-wrap {
+            position: relative;
+            flex: 1;
+            min-height: 310px;
+            background: radial-gradient(circle at 50% 45%, #111a2e 0%, #05070d 85%);
+            overflow: hidden;
+        }
+
+        #three-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        #leader-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        #labels-overlay {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .callout-tag {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            background: rgba(7, 10, 18, 0.92);
+            border: 1.5px solid var(--cyan);
+            color: #f8fafc;
+            padding: 3px 7px;
+            border-radius: 5px;
+            font-size: 10px;
+            font-weight: 700;
+            white-space: nowrap;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.65);
+        }
+
+            .callout-tag.highlight {
+                transform: translate(-50%, -50%) scale(1.08);
+                box-shadow: 0 0 14px rgba(34,211,238,0.55);
+            }
+
+        .hud-pill {
+            position: absolute;
+            bottom: 8px;
+            left: 10px;
+            background: rgba(7,10,18,0.82);
+            border: 1px solid var(--border);
+            padding: 4px 9px;
+            border-radius: 6px;
+            font-size: 10px;
+            color: #94a3b8;
+            pointer-events: none;
+        }
+        /* LEGEND */
+        .legend-box {
+            padding: 7px 10px;
+            background: var(--bg-card-alt);
+            border-top: 1px solid var(--border);
+        }
+
+        .legend-title {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: #cbd5e1;
+            margin-bottom: 5px;
+        }
+
+        .legend-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+        }
+
+        .leg-pill {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 3.5px 6px;
+            border-radius: 5px;
+            background: #080c16;
+            border: 1px solid var(--border);
+            font-size: 10px;
+            transition: 0.2s;
+        }
+
+            .leg-pill.active-step {
+                border-color: var(--cyan);
+                background: #162440;
+                box-shadow: 0 0 10px rgba(34,211,238,0.25);
+            }
+
+            .leg-pill.dimmed {
+                opacity: 0.35;
+            }
+
+        .swatch {
+            width: 10px;
+            height: 10px;
+            border-radius: 3px;
+            flex-shrink: 0;
+        }
+        /* ANALYTICS STAGE */
+        .tab-bar {
+            padding: 6px 10px;
+            background: var(--bg-card-alt);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tab-content {
+            flex: 1;
+            padding: 9px;
+            display: none;
+            flex-direction: column;
+            gap: 7px;
+            min-height: 0;
+            overflow-y: auto;
+        }
+
+            .tab-content.active {
+                display: flex;
+            }
+
+        .charts-grid {
+            flex: 1;
+            display: grid;
+            grid-template-rows: 1.15fr 1fr;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            min-height: 390px;
+        }
+
+        .chart-card {
+            background: #080c16;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 6px 8px;
+            display: flex;
+            flex-direction: column;
+            min-height: 170px;
+            overflow: hidden;
+        }
+
+            .chart-card.wide {
+                grid-column: 1 / span 2;
+            }
+
+        .chart-title {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: #e2e8f0;
+            margin-bottom: 4px;
+            display: flex;
+            justify-content: space-between;
+            flex-shrink: 0;
+        }
+
+        .canvas-holder {
+            position: relative;
+            flex: 1;
+            min-height: 120px;
+            width: 100%;
+        }
+
+        .chart-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .scrubber-bar {
+            background: var(--bg-card-alt);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 5px 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--cyan);
+            flex-shrink: 0;
+        }
+
+        .winner-banner {
+            background: rgba(16,185,129,0.12);
+            border: 1px solid rgba(16,185,129,0.4);
+            color: #a7f3d0;
+            padding: 6px 9px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+            flex-wrap: wrap;
+        }
+
+        .saved-pills {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            flex-shrink: 0;
+            align-items: center;
+        }
+
+        .design-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #0b101d;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            padding: 4px 8px;
+            font-size: 10.5px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+            .design-chip .dot {
+                width: 9px;
+                height: 9px;
+                border-radius: 50%;
+                flex-shrink: 0;
+            }
+
+            .design-chip .del-btn {
+                background: none;
+                border: none;
+                color: #fb7185;
+                font-weight: 800;
+                cursor: pointer;
+                padding: 0 2px;
+                font-size: 11px;
+            }
+
+                .design-chip .del-btn:hover {
+                    color: #fff;
+                }
+
+        .report-area {
+            flex: 1;
+            min-height: 360px;
+            background: #070a12;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px;
+            color: #e2e8f0;
+            font-family: Consolas, monospace;
+            font-size: 11px;
+            line-height: 1.45;
+            resize: none;
+            outline: none;
+        }
+
+        #offline-warning {
+            display: none;
+            position: absolute;
+            inset: 0;
+            background: rgba(6,8,14,0.92);
+            z-index: 40;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 24px;
+            color: var(--amber);
+            font-size: 13px;
+        }
+        /* RESPONSIVE FOR LAPTOPS & PHONES */
+        @media (max-width: 1180px) {
+            .stage-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .panel {
+                min-height: 550px;
+            }
+        }
+
+        @media (max-width: 820px) {
+            body {
+                flex-direction: column;
+                height: auto;
+                overflow-y: auto;
+            }
+
+            .sidebar {
+                width: 100%;
+                min-width: 100%;
+                height: auto;
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .workspace {
+                height: auto;
+                overflow: visible;
+            }
+
+            .legend-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <h1>OrganSafe+</h1>
+            <p>3D PBR Cold-Chain &amp; Thermal Studio</p>
+        </div>
+        <div>
+            <button class="btn btn-build" id="btn-step-build">▶ Build Container Step-by-Step</button>
+            <div class="btn-row">
+                <button class="btn btn-blue" id="btn-timelapse">⚡ Play Timelapse</button>
+                <button class="btn btn-ghost" id="btn-reset">Reset</button>
+            </div>
+        </div>
+
+        <!-- SAVE CUSTOM DESIGN FOR COMPARISON -->
+        <div class="sec-card" style="border-color: rgba(139,92,246,0.45);">
+            <div class="sec-title" style="color:var(--violet);">★ Compare Custom Designs (حفظ للمقارنة)</div>
+            <input type="text" id="inp-design-name" placeholder="اسم التصميم (اختياري)..." maxlength="28">
+            <button class="btn btn-save" id="btn-save-design">📌 Save Current Design (<span id="saved-count">0</span>)</button>
+        </div>
+
+        <!-- 1. Organ -->
+        <div class="sec-card">
+            <div class="sec-title" style="color:var(--rose);">1. Organ Protocol (العضو الحيوي)</div>
+            <select id="inp-organ">
+                <option value="Heart (القلب)">Heart (القلب) | 4°C–8°C</option>
+                <option value="Kidney (الكلية)">Kidney (الكلية) | 2°C–6°C</option>
+                <option value="Liver (الكبد)">Liver (الكبد) | 2°C–8°C</option>
+                <option value="Cornea (القرنية)">Cornea (القرنية) | 2°C–8°C</option>
+            </select>
+        </div>
+        <!-- 2. Container & Insulation -->
+        <div class="sec-card">
+            <div class="sec-title" style="color:var(--amber);">2. Container &amp; Insulation (الصندوق والعزل)</div>
+            <div>
+                <div class="ctrl-hdr"><span>Length (cm) — الطول</span><span class="val" id="val-len">32 cm</span></div>
+                <input type="range" id="inp-len" min="20" max="50" step="1" value="32">
+            </div>
+            <div>
+                <div class="ctrl-hdr"><span>Width (cm) — العرض</span><span class="val" id="val-wid">26 cm</span></div>
+                <input type="range" id="inp-wid" min="18" max="45" step="1" value="26">
+            </div>
+            <div>
+                <div class="ctrl-hdr"><span>Height (cm) — الارتفاع</span><span class="val" id="val-hei">26 cm</span></div>
+                <input type="range" id="inp-hei" min="18" max="45" step="1" value="26">
+            </div>
+            <select id="inp-mat">
+                <option value="Polyurethane Foam (PU)">Polyurethane Foam (PU)</option>
+                <option value="Expanded Polystyrene (EPS)">Expanded Polystyrene (EPS)</option>
+                <option value="Vacuum Insulated Panel (VIP)">Vacuum Insulated Panel (VIP)</option>
+                <option value="Silica Aerogel Blanket">Silica Aerogel Blanket</option>
+            </select>
+            <div>
+                <div class="ctrl-hdr"><span>Layer Thickness — سمك العزل</span><span class="val" id="val-thick">4.0 cm</span></div>
+                <input type="range" id="inp-thick" min="1.0" max="9.0" step="0.5" value="4.0">
+            </div>
+            <div class="ctrl-hdr"><span>Number of Layers — عدد الطبقات</span></div>
+            <div class="seg-group" id="seg-layers">
+                <button class="seg-btn active" data-val="1">1 Layer</button>
+                <button class="seg-btn" data-val="2">2 Layers</button>
+                <button class="seg-btn" data-val="3">3 Layers</button>
+            </div>
+        </div>
+        <!-- 3. PCM -->
+        <div class="sec-card">
+            <div class="sec-title" style="color:var(--cyan);">3. Bio-PCM Bricks (مادة تغيير الطور)</div>
+            <label class="switch-row">
+                <span>Enable PCM Cooling Bricks</span>
+                <input type="checkbox" id="inp-pcm-en" checked>
+            </label>
+            <select id="inp-pcm-preset">
+                <option value="bio4">Preset: Bio-PCM 4.5°C (Medical)</option>
+                <option value="ice">Preset: Water / Ice Pack (0.0°C)</option>
+                <option value="rt5">Preset: Paraffin RT5HC (5.0°C)</option>
+            </select>
+            <div>
+                <div class="ctrl-hdr"><span>PCM Mass — الكتلة</span><span class="val" id="val-pcm-mass">1.50 kg</span></div>
+                <input type="range" id="inp-pcm-mass" min="0.5" max="4.0" step="0.25" value="1.5">
+            </div>
+            <div>
+                <div class="ctrl-hdr"><span>Melting Temp — درجة الانصهار</span><span class="val" id="val-pcm-tmelt">4.5 °C</span></div>
+                <input type="range" id="inp-pcm-tmelt" min="0.0" max="8.0" step="0.5" value="4.5">
+            </div>
+            <div>
+                <div class="ctrl-hdr"><span>Latent Heat — الحرارة الكامنة</span><span class="val" id="val-pcm-latent">220 kJ/kg</span></div>
+                <input type="range" id="inp-pcm-latent" min="140" max="340" step="10" value="220">
+            </div>
+        </div>
+        <!-- 4. Environment & Transport -->
+        <div class="sec-card">
+            <div class="sec-title" style="color:var(--emerald);">4. Environment &amp; Trip (البيئة والنقل)</div>
+            <label class="switch-row">
+                <span>Dynamic Trip Profile</span>
+                <input type="checkbox" id="inp-use-trans" checked>
+            </label>
+            <select id="inp-scenario">
+                <option value="Standard Trip (20→30→35→25°C)">Standard Trip (20→30→35→25°C)</option>
+                <option value="Desert Heatwave (28→38→44→34°C)">Desert Heatwave (28→38→44→34°C)</option>
+                <option value="Mild Air Transit (18→24→26→20°C)">Mild Air Transit (18→24→26→20°C)</option>
+                <option value="Cold Climate (8→14→16→10°C)">Cold Climate (8→14→16→10°C)</option>
+            </select>
+            <div>
+                <div class="ctrl-hdr"><span>Constant Ambient — الحرارة</span><span class="val" id="val-amb">32 °C</span></div>
+                <input type="range" id="inp-amb" min="10" max="45" step="1" value="32">
+            </div>
+            <div>
+                <div class="ctrl-hdr"><span>Trip Delay — تأخير الرحلة</span><span class="val" id="val-delay">0.0 hr</span></div>
+                <input type="range" id="inp-delay" min="0" max="6" step="0.5" value="0">
+            </div>
+            <div>
+                <div class="ctrl-hdr"><span>Solar Load — الإشعاع الشمسي</span><span class="val" id="val-solar">250 W/m²</span></div>
+                <input type="range" id="inp-solar" min="0" max="900" step="50" value="250">
+            </div>
+            <div>
+                <div class="ctrl-hdr"><span>External Wind h_out</span><span class="val" id="val-hout">12 W/m²K</span></div>
+                <input type="range" id="inp-hout" min="5" max="35" step="2" value="12">
+            </div>
+            <div>
+                <div class="ctrl-hdr"><span>Duration — مدة المحاكاة</span><span class="val" id="val-dur">8 hr</span></div>
+                <input type="range" id="inp-dur" min="4" max="20" step="1" value="8">
+            </div>
+        </div>
+        <div style="font-size:9.5px; color:var(--muted); text-align:center;">
+            Educational Simulation — Not a Certified Medical Device
+        </div>
+    </aside>
+    <!-- MAIN WORKSPACE -->
+    <div class="workspace">
+        <header class="topbar">
+            <div class="topbar-title">OrganSafe+ Unified Command Dashboard — 3D Container &amp; Thermal Physics</div>
+            <div id="hdr-badge" class="badge badge-safe">SAFE: 4.0°C – 8.0°C</div>
+        </header>
+        <div class="dash-body">
+            <div class="kpi-row">
+                <div class="kpi">
+                    <div class="kpi-lbl">Final Organ Temp</div>
+                    <div class="kpi-val" id="kpi-temp" style="color:var(--cyan);">-- °C</div>
+                    <div class="kpi-sub" id="kpi-temp-sub">Init: 4.0°C</div>
+                </div>
+                <div class="kpi">
+                    <div class="kpi-lbl">Safe Hold Time</div>
+                    <div class="kpi-val" id="kpi-hold" style="color:var(--emerald);">-- hrs</div>
+                    <div class="kpi-sub" id="kpi-hold-sub">In safe band</div>
+                </div>
+                <div class="kpi">
+                    <div class="kpi-lbl">Thermal Resistance</div>
+                    <div class="kpi-val" id="kpi-res" style="color:var(--amber);">-- K/W</div>
+                    <div class="kpi-sub" id="kpi-res-sub">1 Layer</div>
+                </div>
+                <div class="kpi">
+                    <div class="kpi-lbl">PCM Latent Buffer</div>
+                    <div class="kpi-val" id="kpi-pcm" style="color:var(--cyan);">-- kJ</div>
+                    <div class="kpi-sub" id="kpi-pcm-sub">Melted: --%</div>
+                </div>
+                <div class="kpi">
+                    <div class="kpi-lbl">Mass &amp; Est. Cost</div>
+                    <div class="kpi-val" id="kpi-cost" style="color:var(--violet);">-- kg</div>
+                    <div class="kpi-sub" id="kpi-cost-sub">Est. $--</div>
+                </div>
+            </div>
+            <div class="stage-grid">
+                <!-- 3D VIEWPORT PANEL -->
+                <section class="panel">
+                    <div class="cad-toolbar">
+                        <div class="seg-group" id="seg-view" style="width:225px;">
+                            <button class="seg-btn active" data-val="cutaway">Cutaway</button>
+                            <button class="seg-btn" data-val="closed">Full Closed</button>
+                            <button class="seg-btn" data-val="exploded">Exploded</button>
+                        </div>
+                        <div class="cad-toggles">
+                            <label><input type="checkbox" id="chk-labels" checked> Part Names</label>
+                            <label><input type="checkbox" id="chk-vectors" checked> Solar/Heat Arrows</label>
+                            <label><input type="checkbox" id="chk-orbit"> 360° Orbit</label>
+                        </div>
+                    </div>
+                    <div class="step-banner">
+                        <div class="step-text" id="step-status">Ready: Adjust any factor on the left or click "Build Container Step-by-Step"</div>
+                        <div class="prog-track"><div class="prog-fill" id="step-prog"></div></div>
+                    </div>
+                    <div class="viewport-wrap" id="viewport-wrap">
+                        <canvas id="three-canvas"></canvas>
+                        <svg id="leader-svg"></svg>
+                        <div id="labels-overlay"></div>
+                        <div class="hud-pill">Drag: Rotate • Scroll: Zoom • Right-Drag: Pan</div>
+                        <div id="offline-warning">
+                            Three.js WebGL library could not load from CDN. Please verify your internet connection and reload.
+                        </div>
+                    </div>
+                    <div class="legend-box">
+                        <div class="legend-title">Color Guide — دليل ألوان مكونات الصندوق:</div>
+                        <div class="legend-grid">
+                            <div class="leg-pill" data-part="organ"><div class="swatch" style="background:#f43f5e;"></div><span>1. Organ Payload (العضو)</span></div>
+                            <div class="leg-pill" data-part="vessel"><div class="swatch" style="background:#38bdf8;"></div><span>2. Sterile Canister (العبوة)</span></div>
+                            <div class="leg-pill" data-part="liner"><div class="swatch" style="background:#e2e8f0;"></div><span>3. Inner Liner (البطانة)</span></div>
+                            <div class="leg-pill" data-part="pcm"><div class="swatch" style="background:#06b6d4;"></div><span>4. Bio-PCM Bricks (التبريد)</span></div>
+                            <div class="leg-pill" data-part="layer1"><div class="swatch" style="background:#f59e0b;"></div><span>5.1 Insulation L1 (عزل 1)</span></div>
+                            <div class="leg-pill" data-part="layer2"><div class="swatch" style="background:#8b5cf6;"></div><span>5.2 Insulation L2 (عزل 2)</span></div>
+                            <div class="leg-pill" data-part="layer3"><div class="swatch" style="background:#10b981;"></div><span>5.3 Insulation L3 (عزل 3)</span></div>
+                            <div class="leg-pill" data-part="shell"><div class="swatch" style="background:#475569;"></div><span>6. Outer Case &amp; OLED</span></div>
+                            <div class="leg-pill" data-part="gasket"><div class="swatch" style="background:#22c55e;"></div><span>7. Gasket Seal &amp; Lid</span></div>
+                        </div>
+                    </div>
+                </section>
+                <!-- ANALYTICS PANEL -->
+                <section class="panel">
+                    <div class="tab-bar">
+                        <div class="seg-group" id="seg-tabs">
+                            <button class="seg-btn active" data-tab="thermal">Live Thermal &amp; Heatmap</button>
+                            <button class="seg-btn" data-tab="compare">Compare My Designs (<span id="tab-comp-count">0</span>)</button>
+                            <button class="seg-btn" data-tab="report">Report &amp; Export</button>
+                        </div>
+                    </div>
+                    <!-- TAB 1 -->
+                    <div class="tab-content active" id="tab-thermal">
+                        <div class="charts-grid">
+                            <div class="chart-card wide">
+                                <div class="chart-title">
+                                    <span>Organ, PCM &amp; Ambient Temperature vs Time</span>
+                                    <span style="color:var(--emerald); font-size:10px;">Green = Safe Zone</span>
+                                </div>
+                                <div class="canvas-holder"><canvas class="chart-canvas" id="chart-temp"></canvas></div>
+                            </div>
+                            <div class="chart-card">
+                                <div class="chart-title"><span>Heat Flux (Cond / Conv / Rad)</span></div>
+                                <div class="canvas-holder"><canvas class="chart-canvas" id="chart-flux"></canvas></div>
+                            </div>
+                            <div class="chart-card">
+                                <div class="chart-title"><span>2D Wall Heatmap</span><span id="hm-time-lbl" style="color:var(--cyan);">t = 8.0h</span></div>
+                                <div class="canvas-holder"><canvas class="chart-canvas" id="chart-heatmap"></canvas></div>
+                            </div>
+                        </div>
+                        <div class="scrubber-bar">
+                            <span id="scrub-info" style="min-width:215px;">t = 8.0h | Organ: 4.5°C | PCM: 0%</span>
+                            <input type="range" id="inp-scrub" min="0" max="24" step="1" value="24" style="flex:1;">
+                        </div>
+                    </div>
+                    <!-- TAB 2: USER-DEFINED COMPARISON -->
+                    <div class="tab-content" id="tab-compare">
+                        <div class="winner-banner">
+                            <span id="comp-winner-txt" style="flex:1; min-width:180px;">Save 2+ designs from the left sidebar to compare them!</span>
+                            <div style="display:flex; gap:5px; align-items:center;">
+                                <button class="btn btn-save" id="btn-save-design-tab" style="width:auto; padding:4px 8px; font-size:10.5px;">+ Save Current</button>
+                                <button class="btn btn-danger" id="btn-clear-designs">Clear All</button>
+                                <select id="inp-criteria" style="width:142px; padding:4px 6px; font-size:10.5px;">
+                                    <option value="balanced">Balanced (55/25/20)</option>
+                                    <option value="safety">Max Safety (80/10/10)</option>
+                                    <option value="budget">Budget/Light (30/35/35)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="saved-pills" id="saved-pills"></div>
+                        <div class="charts-grid">
+                            <div class="chart-card wide">
+                                <div class="chart-title"><span>Saved User Designs — Organ Temperature Comparison</span></div>
+                                <div class="canvas-holder"><canvas class="chart-canvas" id="chart-comp-curves"></canvas></div>
+                            </div>
+                            <div class="chart-card">
+                                <div class="chart-title"><span>Total Heat Gain (kJ) ↓</span></div>
+                                <div class="canvas-holder"><canvas class="chart-canvas" id="chart-comp-heat"></canvas></div>
+                            </div>
+                            <div class="chart-card">
+                                <div class="chart-title"><span>Optimization Score (/100) ↑</span></div>
+                                <div class="canvas-holder"><canvas class="chart-canvas" id="chart-comp-score"></canvas></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- TAB 3 -->
+                    <div class="tab-content" id="tab-report">
+                        <div class="btn-row" style="margin-top:0;">
+                            <button class="btn btn-blue" id="btn-dl-report">Download Engineering Report (.txt)</button>
+                            <button class="btn btn-ghost" id="btn-copy-report">Copy Report</button>
+                        </div>
+                        <textarea class="report-area" id="report-box" readonly></textarea>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+    <!-- Three.js Loader with Fallback CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"
+            onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"
+            onerror="this.onerror=null;this.src='https://unpkg.com/three@0.128.0/examples/js/controls/OrbitControls.js';"></script>
+
+    <script>
+        const COMP_COLORS = ["#22d3ee", "#10b981", "#f59e0b", "#f43f5e", "#a78bfa", "#38bdf8", "#fb7185", "#34d399"];
+        let savedDesigns = [];
+        try {
+        savedDesigns = JSON.parse(localStorage.getItem("organsafe_saved_designs") || "[]");
+        } catch (e) { savedDesigns = []; }
+
+        let latestData = null;
+        let currentFrameIdx = 24;
+        let viewMode = "cutaway";
+        let assemblyStep = 7;
+        let activeStepHighlight = 0;
+        let assemblyTimer = null;
+        let timelapseTimer = null;
+        let debounceTimer = null;
+        let apiAbortController = null;
+        const el = id => document.getElementById(id);
+
+        function persistSavedDesigns() {
+        try { localStorage.setItem("organsafe_saved_designs", JSON.stringify(savedDesigns)); } catch (e) {}
+        el("saved-count").textContent = savedDesigns.length;
+        el("tab-comp-count").textContent = savedDesigns.length;
+        }
+
+        function getPayload() {
+        const activeLayerBtn = document.querySelector("#seg-layers .seg-btn.active");
+        return {
+        organ: el("inp-organ").value,
+        length_cm: parseFloat(el("inp-len").value),
+        width_cm: parseFloat(el("inp-wid").value),
+        height_cm: parseFloat(el("inp-hei").value),
+        material: el("inp-mat").value,
+        thickness_cm: parseFloat(el("inp-thick").value),
+        num_layers: parseInt(activeLayerBtn ? activeLayerBtn.dataset.val : "1"),
+        pcm_enabled: el("inp-pcm-en").checked,
+        pcm_mass: parseFloat(el("inp-pcm-mass").value),
+        pcm_tmelt: parseFloat(el("inp-pcm-tmelt").value),
+        pcm_latent: parseFloat(el("inp-pcm-latent").value),
+        use_transport: el("inp-use-trans").checked,
+        scenario: el("inp-scenario").value,
+        const_amb: parseFloat(el("inp-amb").value),
+        delay_hr: parseFloat(el("inp-delay").value),
+        solar_wm2: parseFloat(el("inp-solar").value),
+        h_out: parseFloat(el("inp-hout").value),
+        duration_hr: parseFloat(el("inp-dur").value),
+        criteria: el("inp-criteria").value
+        };
+        }
+        function updateSliderReadouts() {
+        el("val-len").textContent = el("inp-len").value + " cm";
+        el("val-wid").textContent = el("inp-wid").value + " cm";
+        el("val-hei").textContent = el("inp-hei").value + " cm";
+        el("val-thick").textContent = parseFloat(el("inp-thick").value).toFixed(1) + " cm";
+        el("val-pcm-mass").textContent = parseFloat(el("inp-pcm-mass").value).toFixed(2) + " kg";
+        el("val-pcm-tmelt").textContent = parseFloat(el("inp-pcm-tmelt").value).toFixed(1) + " °C";
+        el("val-pcm-latent").textContent = el("inp-pcm-latent").value + " kJ/kg";
+        el("val-amb").textContent = el("inp-amb").value + " °C";
+        el("val-delay").textContent = parseFloat(el("inp-delay").value).toFixed(1) + " hr";
+        el("val-solar").textContent = el("inp-solar").value + " W/m²";
+        el("val-hout").textContent = el("inp-hout").value + " W/m²K";
+        el("val-dur").textContent = el("inp-dur").value + " hr";
+        }
+        function scheduleSimulate() {
+        updateSliderReadouts();
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(runSimulationAPI, 150);
+        }
+        async function runSimulationAPI() {
+        if (apiAbortController) apiAbortController.abort();
+        apiAbortController = new AbortController();
+        try {
+        const resp = await fetch("/api/simulate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(getPayload()),
+        signal: apiAbortController.signal
+        });
+        latestData = await resp.json();
+        const maxF = latestData.sim.heatmap_frames.length - 1;
+        el("inp-scrub").max = maxF;
+        if (currentFrameIdx > maxF) currentFrameIdx = maxF;
+        el("inp-scrub").value = currentFrameIdx;
+        updateKPIs();
+        updateLegend();
+        rebuild3DContainer();
+        renderAllCharts();
+        updateReportText();
+        } catch (err) {
+        if (err.name !== "AbortError") console.error("Simulation error:", err);
+        }
+        }
+
+        function makeSnapshotFromLatest(customName) {
+        if (!latestData) return null;
+        const { container, pcm, sim, organ } = latestData;
+        const matMatch = container.material.match(/\(([^)]+)\)/);
+        const matShort = matMatch ? matMatch[1] : container.material.split(" ")[0];
+        const autoName = `#${savedDesigns.length + 1}: ${matShort} ${container.thickness_cm}cm ${container.num_layers}L${pcm.enabled ? "+PCM" : ""}`;
+        return {
+        id: Date.now() + Math.floor(Math.random() * 10000),
+        name: customName || autoName,
+        organ,
+        summary: `${container.length_cm}×${container.width_cm}×${container.height_cm}cm | ${container.material} (${container.num_layers}L × ${container.thickness_cm}cm) | ${pcm.enabled ? "PCM " + pcm.mass_kg + "kg" : "No PCM"}`,
+        times_hr: sim.times_hr,
+        t_box: sim.t_box,
+        safe_min: sim.safe_min,
+        safe_max: sim.safe_max,
+        in_safe_pct: sim.in_safe_pct,
+        mass_kg: container.mass_kg,
+        cost_usd: container.cost_usd,
+        safe_hold_hr: sim.safe_hold_hr,
+        total_heat_kj: sim.total_heat_kj,
+        final_temp_c: sim.final_temp_c
+        };
+        }
+
+        function saveCurrentDesign() {
+        if (!latestData) return;
+        const customName = el("inp-design-name").value.trim();
+        const snap = makeSnapshotFromLatest(customName);
+        if (!snap) return;
+        savedDesigns.push(snap);
+        el("inp-design-name").value = "";
+        persistSavedDesigns();
+        renderAllCharts();
+        updateReportText();
+        const btn = el("btn-save-design");
+        const orig = btn.innerHTML;
+        btn.textContent = "Saved ✓ (" + savedDesigns.length + ")";
+        setTimeout(() => { btn.innerHTML = `📌 Save Current Design (<span id="saved-count">${savedDesigns.length}</span>)`; }, 1000);
+        }
+
+        function removeSavedDesign(id) {
+        savedDesigns = savedDesigns.filter(d => d.id !== id);
+        persistSavedDesigns();
+        renderAllCharts();
+        updateReportText();
+        }
+
+        function evaluateUserDesigns() {
+        let list = savedDesigns.map((d, idx) => ({ ...d, color: COMP_COLORS[idx % COMP_COLORS.length], isLive: false }));
+        if (list.length === 0 && latestData) {
+        const live = makeSnapshotFromLatest("Current (Unsaved)");
+        list = [{ ...live, color: COMP_COLORS[0], isLive: true }];
+        } else if (list.length === 1 && latestData) {
+        const live = makeSnapshotFromLatest("Current (Live Preview)");
+        list.push({ ...live, color: COMP_COLORS[1], isLive: true });
+        }
+        if (list.length === 0) return { list: [], best: null };
+
+        const crit = el("inp-criteria").value;
+        let ws = 0.55, ww = 0.25, wc = 0.20;
+        if (crit === "safety") { ws = 0.80; ww = 0.10; wc = 0.10; }
+        else if (crit === "budget") { ws = 0.30; ww = 0.35; wc = 0.35; }
+
+        const maxHold = Math.max(...list.map(r => r.safe_hold_hr)) || 1.0;
+        const minMass = Math.min(...list.map(r => r.mass_kg)) || 1.0;
+        const minCost = Math.min(...list.map(r => r.cost_usd)) || 1.0;
+
+        list.forEach(r => {
+        const stabNorm = (r.safe_hold_hr / maxHold) * 0.7 + (r.in_safe_pct / 100.0) * 0.3;
+        const massScore = minMass / Math.max(0.01, r.mass_kg);
+        const costScore = minCost / Math.max(0.01, r.cost_usd);
+        r.score = Math.round((ws * stabNorm + ww * massScore + wc * costScore) * 1000) / 10;
+        });
+        const best = list.reduce((a, b) => (b.score > a.score ? b : a), list[0]);
+        return { list, best };
+        }
+
+        function renderSavedPills(evalList) {
+        const box = el("saved-pills");
+        if (savedDesigns.length === 0) {
+        box.innerHTML = `<span style="font-size:10.5px; color:var(--muted);">No saved designs yet — customize sliders on the left and click "Save Current Design".</span>`;
+        return;
+        }
+        box.innerHTML = savedDesigns.map((d, idx) => {
+        const col = COMP_COLORS[idx % COMP_COLORS.length];
+        return `
+        <div class="design-chip" title="${d.summary}">
+        <span class="dot" style="background:${col};"></span>
+        <span style="font-weight:700; color:#f1f5f9;">${d.name}</span>
+        <span style="color:#94a3b8;">${d.final_temp_c}°C • ${d.mass_kg}kg • $${d.cost_usd}</span>
+        <button class="del-btn" onclick="removeSavedDesign(${d.id})" title="Remove">✕</button>
+        </div>
+        `;
+        }).join("");
+        }
+
+        function updateReportText() {
+        if (!latestData) return;
+        let base = latestData.report_text;
+        const cutIdx = base.indexOf("5. DESIGN COMPARISON");
+        if (cutIdx !== -1) base = base.slice(0, cutIdx);
+        const { list, best } = evaluateUserDesigns();
+        const lines = [
+        base.trimEnd(),
+        "",
+        "5. USER-CREATED DESIGN COMPARISON",
+        "------------------------------------------------------------------------",
+        ];
+        if (savedDesigns.length < 2) {
+        lines.push("  (Save 2 or more custom designs in the dashboard to compare them here.)");
+        }
+        list.forEach(item => {
+        lines.push(
+        `  • ${item.name.padEnd(26)} | Hold: ${item.safe_hold_hr.toFixed(2)}h | ` +
+        `Final: ${item.final_temp_c.toFixed(2)}°C | Mass: ${item.mass_kg.toFixed(2)}kg | ` +
+        `Cost: $${item.cost_usd.toFixed(2)} | Score: ${item.score.toFixed(1)}`
+        );
+        });
+        if (best && savedDesigns.length >= 2) {
+        lines.push(`\n  ★ RECOMMENDED USER DESIGN: ${best.name} (Score ${best.score.toFixed(1)}/100)`);
+        }
+        el("report-box").value = lines.join("\n");
+        }
+
+        function updateKPIs() {
+        if (!latestData) return;
+        const { sim, container, pcm, protocol_notes } = latestData;
+        const safe = sim.final_temp_c <= sim.safe_max;
+        el("hdr-badge").textContent = protocol_notes;
+        el("hdr-badge").className = "badge " + (safe ? "badge-safe" : "badge-alert");
+        el("kpi-temp").textContent = sim.final_temp_c.toFixed(2) + " °C";
+        el("kpi-temp").style.color = safe ? "var(--emerald)" : "var(--rose)";
+        el("kpi-temp-sub").textContent = (safe ? "SAFE ✓" : "ALERT !") + " | Max: " + sim.max_temp_c.toFixed(1) + "°C";
+        el("kpi-hold").textContent = sim.safe_hold_hr.toFixed(1) + " / " + sim.times_hr[sim.times_hr.length - 1].toFixed(0) + "h";
+        el("kpi-hold-sub").textContent = sim.in_safe_pct.toFixed(0) + "% inside safe band";
+        el("kpi-res").textContent = container.r_tot.toFixed(2) + " K/W";
+        el("kpi-res-sub").textContent = `${(container.thickness_cm * container.num_layers).toFixed(1)}cm (${container.num_layers}L ${container.material.split("(")[0].trim()})`;
+        if (pcm.enabled) {
+        el("kpi-pcm").textContent = pcm.capacity_kj.toFixed(0) + " kJ";
+        el("kpi-pcm").style.color = "var(--cyan)";
+        el("kpi-pcm-sub").textContent = `Melted: ${sim.pcm_melt_end_pct.toFixed(0)}% @ ${pcm.t_melt_c.toFixed(1)}°C`;
+        } else {
+        el("kpi-pcm").textContent = "Disabled";
+        el("kpi-pcm").style.color = "var(--amber)";
+        el("kpi-pcm-sub").textContent = "Sensible cooling only";
+        }
+        el("kpi-cost").textContent = container.mass_kg.toFixed(2) + " kg";
+        el("kpi-cost-sub").textContent = `Est. $${container.cost_usd.toFixed(0)} | Vol: ${container.volume_l.toFixed(1)}L`;
+        }
+        function updateLegend(activeParts = []) {
+        const c = latestData ? latestData.container : { num_layers: 1 };
+        const p = latestData ? latestData.pcm : { enabled: true };
+        document.querySelectorAll(".leg-pill").forEach(pill => {
+        const k = pill.dataset.part;
+        pill.classList.remove("active-step", "dimmed");
+        if (k === "pcm" && !p.enabled) pill.classList.add("dimmed");
+        if (k === "layer2" && c.num_layers < 2) pill.classList.add("dimmed");
+        if (k === "layer3" && c.num_layers < 3) pill.classList.add("dimmed");
+        if (activeParts.includes(k)) pill.classList.add("active-step");
+        });
+        }
+        let scene, camera, renderer, controls, containerGroup, envGroup;
+        let stepGroups = {};
+        let calloutTargets = [];
+        let oledCanvas, oledCtx, oledTex;
+        function initThreeJS() {
+        if (typeof THREE === "undefined") {
+        el("offline-warning").style.display = "flex";
+        return;
+        }
+        const wrap = el("viewport-wrap");
+        const canvas = el("three-canvas");
+        scene = new THREE.Scene();
+        camera = new THREE.PerspectiveCamera(38, wrap.clientWidth / wrap.clientHeight, 0.05, 50);
+        camera.position.set(0.72, 0.50, 0.78);
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.18;
+        controls = new THREE.OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.08;
+        controls.target.set(0, 0.02, 0);
+        scene.add(new THREE.AmbientLight(0xdbeafe, 0.62));
+        const key = new THREE.DirectionalLight(0xffffff, 1.35);
+        key.position.set(1.2, 1.9, 1.4);
+        key.castShadow = true;
+        key.shadow.mapSize.set(1024, 1024);
+        scene.add(key);
+        const rim = new THREE.DirectionalLight(0x22d3ee, 0.65);
+        rim.position.set(-1.5, 0.8, -1.2);
+        scene.add(rim);
+        const fill = new THREE.DirectionalLight(0xfef3c7, 0.35);
+        fill.position.set(0.6, -1.0, -1.0);
+        scene.add(fill);
+        const grid = new THREE.GridHelper(1.8, 20, 0x1e3a5f, 0x0f172a);
+        grid.position.y = -0.32;
+        scene.add(grid);
+        oledCanvas = document.createElement("canvas");
+        oledCanvas.width = 256; oledCanvas.height = 128;
+        oledCtx = oledCanvas.getContext("2d");
+        oledTex = new THREE.CanvasTexture(oledCanvas);
+        containerGroup = new THREE.Group();
+        envGroup = new THREE.Group();
+        scene.add(containerGroup);
+        scene.add(envGroup);
+        window.addEventListener("resize", () => {
+        if (!renderer) return;
+        camera.aspect = wrap.clientWidth / wrap.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+        });
+        animateThree();
+        }
+        function drawOLEDTexture(tempC, isSafe, qW, pcmPct, pcmEnabled) {
+        if (!oledCtx) return;
+        oledCtx.fillStyle = "#040812";
+        oledCtx.fillRect(0, 0, 256, 128);
+        oledCtx.strokeStyle = isSafe ? "#10b981" : "#f43f5e";
+        oledCtx.lineWidth = 6;
+        oledCtx.strokeRect(4, 4, 248, 120);
+        oledCtx.fillStyle = isSafe ? "#34d399" : "#fb7185";
+        oledCtx.font = "bold 46px Consolas, monospace";
+        oledCtx.fillText(tempC.toFixed(1) + "°C", 18, 56);
+        oledCtx.fillStyle = "#22d3ee";
+        oledCtx.font = "bold 20px Segoe UI, sans-serif";
+        oledCtx.fillText(isSafe ? "STATUS: SAFE ✓" : "STATUS: ALERT !", 18, 86);
+        oledCtx.fillStyle = "#94a3b8";
+        oledCtx.font = "15px Consolas, monospace";
+        oledCtx.fillText(`Q:${qW.toFixed(1)}W  ${pcmEnabled ? "PCM:" + pcmPct.toFixed(0) + "%" : "NO PCM"}`, 18, 110);
+        oledTex.needsUpdate = true;
+        }
+        function createRoundedBoxGeom(w, h, d, r = 0.010) {
+        const b = Math.min(r, w * 0.22, h * 0.22, d * 0.22);
+        const iw = Math.max(0.001, w - 2 * b);
+        const id = Math.max(0.001, d - 2 * b);
+        const ih = Math.max(0.001, h - 2 * b);
+        const shape = new THREE.Shape();
+        const hw = iw / 2, hd = id / 2;
+        shape.moveTo(-hw, -hd);
+        shape.lineTo(hw, -hd);
+        shape.lineTo(hw, hd);
+        shape.lineTo(-hw, hd);
+        shape.closePath();
+        const geom = new THREE.ExtrudeGeometry(shape, {
+        depth: ih,
+        bevelEnabled: true,
+        bevelSegments: 3,
+        steps: 1,
+        bevelSize: b,
+        bevelThickness: b
+        });
+        geom.center();
+        geom.rotateX(Math.PI / 2);
+        return geom;
+        }
+        function addRoundedMesh(parent, x0, x1, y0, y1, z0, z1, mat, r = 0.006) {
+        const w = Math.abs(x1 - x0), h = Math.abs(y1 - y0), d = Math.abs(z1 - z0);
+        if (w < 1e-4 || h < 1e-4 || d < 1e-4) return null;
+        const geom = (r > 0.001) ? createRoundedBoxGeom(w, h, d, r) : new THREE.BoxGeometry(w, h, d);
+        const mesh = new THREE.Mesh(geom, mat);
+        mesh.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        parent.add(mesh);
+        return mesh;
+        }
+        function addCutawayShell(parent, inD, outD, mat, yShift = 0, cutaway = true, bevel = 0.003) {
+        const [li, hi, wi] = inD;
+        const [lo, ho, wo] = outD;
+        if (!cutaway) {
+        addRoundedMesh(parent, -lo/2, lo/2, -ho/2 + yShift, -hi/2 + yShift, -wo/2, wo/2, mat, bevel);
+        addRoundedMesh(parent, -lo/2, lo/2, -hi/2 + yShift,  hi/2 + yShift, -wo/2, -wi/2, mat, bevel);
+        addRoundedMesh(parent, -lo/2, lo/2, -hi/2 + yShift,  hi/2 + yShift,  wi/2, wo/2, mat, bevel);
+        addRoundedMesh(parent, -lo/2, -li/2, -hi/2 + yShift, hi/2 + yShift, -wi/2, wi/2, mat, bevel);
+        addRoundedMesh(parent,  li/2,  lo/2, -hi/2 + yShift, hi/2 + yShift, -wi/2, wi/2, mat, bevel);
+        } else {
+        addRoundedMesh(parent, -lo/2, lo/2, -ho/2 + yShift, -hi/2 + yShift, -wo/2, wo/2, mat, bevel);
+        addRoundedMesh(parent, -lo/2, lo/2, -hi/2 + yShift,  hi/2 + yShift, -wo/2, -wi/2, mat, bevel);
+        addRoundedMesh(parent, -lo/2, -li/2, -hi/2 + yShift, hi/2 + yShift, -wo/2, wi/2, mat, bevel);
+        addRoundedMesh(parent, -li/2, 0.0,  -hi/2 + yShift, hi/2 + yShift,  wi/2, wo/2, mat, bevel);
+        addRoundedMesh(parent,  li/2, lo/2, -hi/2 + yShift, hi/2 + yShift, -wi/2, 0.0, mat, bevel);
+        }
+        }
+        function buildOrgan3D(shape, r) {
+        const g = new THREE.Group();
+        const organMat = new THREE.MeshPhysicalMaterial({
+        color: shape === "cornea" ? 0x38bdf8 : (shape === "liver" ? 0xb91c1c : 0xf43f5e),
+        roughness: 0.25, metalness: 0.05, clearcoat: 0.9
+        });
+        if (shape === "heart") {
+        const body = new THREE.Mesh(new THREE.SphereGeometry(r * 0.74, 24, 18), organMat);
+        body.scale.set(0.85, 1.15, 0.78);
+        g.add(body);
+        const aorta = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.18, r * 0.22, r * 0.7, 14), organMat);
+        aorta.position.set(r * 0.12, r * 0.65, 0);
+        aorta.rotation.z = -0.35;
+        g.add(aorta);
+        } else if (shape === "kidney") {
+        const lobe = new THREE.Mesh(new THREE.SphereGeometry(r * 0.65, 22, 16), organMat);
+        lobe.scale.set(0.68, 1.25, 0.54);
+        g.add(lobe);
+        } else if (shape === "liver") {
+        const main = new THREE.Mesh(new THREE.SphereGeometry(r * 0.80, 22, 16), organMat);
+        main.scale.set(1.25, 0.70, 0.75);
+        g.add(main);
+        } else {
+        const dome = new THREE.Mesh(new THREE.SphereGeometry(r * 0.68, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.55), organMat);
+        g.add(dome);
+        }
+        return g;
+        }
+        function disposeGroup(grp) {
+        while (grp.children.length > 0) {
+        const child = grp.children[0];
+        grp.remove(child);
+        if (child.traverse) {
+        child.traverse(obj => {
+        if (obj.geometry) obj.geometry.dispose();
+        if (obj.material) {
+        if (Array.isArray(obj.material)) obj.material.forEach(m => m.dispose());
+        else obj.material.dispose();
+        }
+        });
+        }
+        }
+        }
+        function rebuild3DContainer(animateStep = 0) {
+        if (!scene || !latestData) return;
+        disposeGroup(containerGroup);
+        disposeGroup(envGroup);
+        stepGroups = {};
+        calloutTargets = [];
+        const { container, pcm, sim, env, organ_shape } = latestData;
+        const frames = sim.heatmap_frames;
+        const f = frames[Math.max(0, Math.min(frames.length - 1, currentFrameIdx))];
+        const L_in = container.length_cm / 100.0;
+        const W_in = container.width_cm / 100.0;
+        const H_in = container.height_cm / 100.0;
+        const t_m = container.thickness_cm / 100.0;
+        const nLay = container.num_layers;
+        const L_out = L_in + 2 * nLay * t_m;
+        const W_out = W_in + 2 * nLay * t_m;
+        const H_out = H_in + 2 * nLay * t_m;
+        const shellT = 0.015;
+        const L_ext = L_out + 2 * shellT, W_ext = W_out + 2 * shellT, H_ext = H_out + 2 * shellT;
+        const cutaway = (viewMode === "cutaway");
+        const exploded = (viewMode === "exploded");
+        const maxD = Math.max(L_ext, W_ext, H_ext);
+        const yOrgan = exploded ? 0.05 * maxD : 0;
+        const yLiner = exploded ? -0.04 * maxD : 0;
+        const yShell = exploded ? -0.09 * maxD : 0;
+        const yLid = exploded ? 0.25 * maxD : 0;
+        const xPcmOff = exploded ? 0.13 * maxD : 0;
+        const isSafe = f.t_box <= sim.safe_max;
+        drawOLEDTexture(f.t_box, isSafe, f.q_w, f.melt_pct, pcm.enabled);
+        function makeStepGrp(s) {
+        const g = new THREE.Group();
+        if (animateStep === s) g.position.y = 0.22;
+        containerGroup.add(g);
+        stepGroups[s] = g;
+        return g;
+        }
+        if (assemblyStep >= 1) {
+        const g1 = makeStepGrp(1);
+        const r = Math.min(L_in, W_in) * 0.16;
+        const org = buildOrgan3D(organ_shape, r);
+        org.position.y = -H_in * 0.05 + yOrgan;
+        g1.add(org);
+        calloutTargets.push({ step: 1, side: "right", pos: new THREE.Vector3(0, org.position.y + r * 0.6, 0), text: `1. Organ (${f.t_box.toFixed(1)}°C)`, color: "#f43f5e" });
+        }
+        if (assemblyStep >= 2) {
+        const g2 = makeStepGrp(2);
+        const jarR = Math.min(L_in, W_in) * 0.22;
+        const jarH = H_in * 0.62;
+        const jarY = -H_in * 0.06 + yOrgan;
+        const fluid = new THREE.Mesh(
+        new THREE.CylinderGeometry(jarR * 0.92, jarR * 0.92, jarH * 0.76, 24),
+        new THREE.MeshPhysicalMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.28, roughness: 0.1 })
+        );
+        fluid.position.y = jarY - jarH * 0.06;
+        g2.add(fluid);
+        const jar = new THREE.Mesh(
+        new THREE.CylinderGeometry(jarR, jarR, jarH, 24),
+        new THREE.MeshPhysicalMaterial({ color: 0xe0f2fe, transparent: true, opacity: 0.22, roughness: 0.08, clearcoat: 1.0 })
+        );
+        jar.position.y = jarY;
+        g2.add(jar);
+        const cap = new THREE.Mesh(
+        new THREE.CylinderGeometry(jarR * 1.06, jarR * 1.06, 0.024, 24),
+        new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.35, metalness: 0.25 })
+        );
+        cap.position.y = jarY + jarH / 2 + 0.01;
+        g2.add(cap);
+        calloutTargets.push({ step: 2, side: "right", pos: new THREE.Vector3(jarR * 0.8, jarY + jarH * 0.42, 0), text: "2. Sterile Canister", color: "#38bdf8" });
+        }
+        if (assemblyStep >= 3) {
+        const g3 = makeStepGrp(3);
+        const linerMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.42, metalness: 0.1 });
+        const lt = 0.008;
+        addCutawayShell(g3, [L_in - 2*lt, H_in - 2*lt, W_in - 2*lt], [L_in, H_in, W_in], linerMat, yLiner, cutaway, 0.002);
+        calloutTargets.push({ step: 3, side: "left", pos: new THREE.Vector3(-L_in * 0.40, H_in * 0.36 + yLiner, -W_in * 0.42), text: "3. Inner Liner", color: "#e2e8f0" });
+        }
+        if (assemblyStep >= 4 && pcm.enabled) {
+        const g4 = makeStepGrp(4);
+        const pcmT = 0.016 + 0.012 * Math.min(3.0, pcm.mass_kg / 1.5);
+        const pcmW = W_in * 0.72, pcmH = H_in * 0.70;
+        const pcmCol = new THREE.Color(0x06b6d4).lerp(new THREE.Color(0xec4899), f.melt_frac);
+        const pcmMat = new THREE.MeshPhysicalMaterial({
+        color: pcmCol, emissive: pcmCol, emissiveIntensity: 0.12,
+        roughness: 0.28, transparent: true, opacity: 0.90 - f.melt_frac * 0.20, clearcoat: 0.65
+        });
+        const xl0 = -L_in * 0.46 - xPcmOff, xl1 = xl0 + pcmT;
+        addRoundedMesh(g4, xl0, xl1, -pcmH/2 + yOrgan, pcmH/2 + yOrgan, -pcmW/2, pcmW/2, pcmMat, 0.005);
+        addRoundedMesh(g4, xl0 + 0.004, xl1 - 0.003, pcmH/2 + yOrgan, pcmH/2 + 0.015 + yOrgan, -pcmW*0.16, pcmW*0.16, pcmMat, 0.003);
+        if (!cutaway) {
+        const xr1 = L_in * 0.46 + xPcmOff, xr0 = xr1 - pcmT;
+        addRoundedMesh(g4, xr0, xr1, -pcmH/2 + yOrgan, pcmH/2 + yOrgan, -pcmW/2, pcmW/2, pcmMat, 0.005);
+        }
+        calloutTargets.push({ step: 4, side: "left", pos: new THREE.Vector3(xl0, pcmH * 0.30 + yOrgan, pcmW * 0.25), text: `4. Bio-PCM (${f.melt_pct.toFixed(0)}% Melt)`, color: "#22d3ee" });
+        }
+        if (assemblyStep >= 5) {
+        const g5 = makeStepGrp(5);
+        const layerHex = [0xf59e0b, 0x8b5cf6, 0x10b981];
+        const layerTags = ["#f59e0b", "#a78bfa", "#10b981"];
+        let cL = L_in, cW = W_in, cH = H_in;
+        for (let i = 0; i < nLay; i++) {
+        const nL = cL + 2 * t_m, nW = cW + 2 * t_m, nH = cH + 2 * t_m;
+        const layMat = new THREE.MeshStandardMaterial({ color: layerHex[i % 3], roughness: 0.68, metalness: 0.04 });
+        const yL = yShell + (exploded ? i * 0.025 * maxD : 0);
+        addCutawayShell(g5, [cL, cH, cW], [nL, nH, nW], layMat, yL, cutaway, 0.003);
+        if (i === nLay - 1) {
+        calloutTargets.push({
+        step: 5, side: "right",
+        pos: new THREE.Vector3(nL * 0.44, nH * 0.25 + yL, -nW * 0.44),
+        text: `5. Insulation (${nLay}L • ${(container.thickness_cm * nLay).toFixed(1)}cm)`,
+        color: layerTags[i % 3]
+        });
+        }
+        cL = nL; cW = nW; cH = nH;
+        }
+        }
+        if (assemblyStep >= 6) {
+        const g6 = makeStepGrp(6);
+        const shellMat = new THREE.MeshStandardMaterial({ color: 0x263144, roughness: 0.48, metalness: 0.25 });
+        const darkRubber = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.85, metalness: 0.05 });
+        const steelMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.22, metalness: 0.88 });
+        if (cutaway) {
+        addCutawayShell(g6, [L_out, H_out, W_out], [L_ext, H_ext, W_ext], shellMat, yShell, true, 0.006);
+        } else {
+        addRoundedMesh(g6, -L_ext/2, L_ext/2, -H_ext/2 + yShell, H_ext/2 + yShell, -W_ext/2, W_ext/2, shellMat, 0.015);
+        [-0.36, -0.18, 0.18, 0.36].forEach(rx => {
+        addRoundedMesh(g6, rx*L_ext - 0.01, rx*L_ext + 0.01, -H_ext*0.38 + yShell, H_ext*0.38 + yShell, W_ext/2, W_ext/2 + 0.007, shellMat, 0.003);
+        });
+        }
+        addRoundedMesh(g6, -L_ext/2 - 0.025, -L_ext/2, H_ext*0.10 + yShell, H_ext*0.26 + yShell, -W_ext*0.22, W_ext*0.22, darkRubber, 0.006);
+        if (!cutaway) addRoundedMesh(g6, L_ext/2, L_ext/2 + 0.025, H_ext*0.10 + yShell, H_ext*0.26 + yShell, -W_ext*0.22, W_ext*0.22, darkRubber, 0.006);
+        const bw = 0.038;
+        [-L_ext/2, L_ext/2 - bw].forEach(bx => {
+        [-W_ext/2, W_ext/2 - bw].forEach(bz => {
+        addRoundedMesh(g6, bx, bx + bw, -H_ext/2 - 0.016 + yShell, -H_ext/2 + yShell, bz, bz + bw, darkRubber, 0.006);
+        });
+        });
+        addRoundedMesh(g6, -L_ext*0.30, -L_ext*0.18, H_ext*0.20 + yShell, H_ext*0.46 + yShell, W_ext/2, W_ext/2 + 0.015, steelMat, 0.004);
+        [-L_ext*0.28, L_ext*0.22].forEach(hx => {
+        addRoundedMesh(g6, hx, hx + 0.04, H_ext*0.36 + yShell, H_ext*0.50 + yShell, -W_ext/2 - 0.012, -W_ext/2, steelMat, 0.004);
+        });
+        const oledW = L_ext * 0.34, oledH = H_ext * 0.22;
+        addRoundedMesh(g6, -L_ext*0.44, -L_ext*0.44 + oledW, -H_ext*0.15 + yShell, -H_ext*0.15 + oledH + yShell, W_ext/2, W_ext/2 + 0.010, darkRubber, 0.004);
+        const oledPlane = new THREE.Mesh(new THREE.PlaneGeometry(oledW * 0.88, oledH * 0.82), new THREE.MeshBasicMaterial({ map: oledTex }));
+        oledPlane.position.set(-L_ext*0.44 + oledW/2, -H_ext*0.15 + oledH/2 + yShell, W_ext/2 + 0.011);
+        g6.add(oledPlane);
+        calloutTargets.push({ step: 6, side: "left", pos: new THREE.Vector3(-L_ext*0.30, -H_ext*0.15 + yShell, W_ext/2 + 0.015), text: "6. Outer Case & OLED", color: "#94a3b8" });
+        }
+        if (assemblyStep >= 7) {
+        const g7 = makeStepGrp(7);
+        const gasketH = 0.008;
+        const lidH = 0.032 + t_m * 0.38;
+        const yg0 = H_ext / 2 - shellT + yLid;
+        const yl0 = yg0 + gasketH, yl1 = yl0 + lidH;
+        const gasketMat = new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.4, emissive: 0x052e16 });
+        const lidMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.45, metalness: 0.25 });
+        const crossMat = new THREE.MeshStandardMaterial({ color: 0x10b981, roughness: 0.3, emissive: 0x064e3b });
+        if (cutaway) {
+        addRoundedMesh(g7, -L_ext/2, L_ext/2, yg0, yg0 + gasketH, -W_ext/2, -W_in/2, gasketMat, 0.002);
+        addRoundedMesh(g7, -L_ext/2, -L_in/2, yg0, yg0 + gasketH, -W_in/2, W_ext/2, gasketMat, 0.002);
+        addRoundedMesh(g7, -L_in/2, 0.0, yg0, yg0 + gasketH, W_in/2, W_ext/2, gasketMat, 0.002);
+        addRoundedMesh(g7, -L_ext/2, L_ext/2, yl0, yl1, -W_ext/2, -W_in/2, lidMat, 0.006);
+        addRoundedMesh(g7, -L_ext/2, 0.0, yl0, yl1, -W_in/2, W_ext/2, lidMat, 0.006);
+        } else {
+        addRoundedMesh(g7, -L_ext/2, L_ext/2, yg0, yg0 + gasketH, -W_ext/2, W_ext/2, gasketMat, 0.004);
+        addRoundedMesh(g7, -L_ext/2, L_ext/2, yl0, yl1, -W_ext/2, W_ext/2, lidMat, 0.012);
+        addRoundedMesh(g7, -L_ext*0.42, L_ext*0.42, yl1, yl1 + 0.012, -W_ext*0.40, W_ext*0.40, lidMat, 0.008);
+        addRoundedMesh(g7, -0.036, 0.036, yl1 + 0.012, yl1 + 0.016, -0.011, 0.011, crossMat, 0.002);
+        addRoundedMesh(g7, -0.011, 0.011, yl1 + 0.012, yl1 + 0.016, -0.036, 0.036, crossMat, 0.002);
+        }
+        calloutTargets.push({ step: 7, side: "left", pos: new THREE.Vector3(-L_ext*0.25, yl0, W_ext*0.44), text: "7. Gasket & Hinged Lid", color: "#22c55e" });
+        }
+        if (el("chk-vectors").checked && assemblyStep >= 6) {
+        const topY = H_ext / 2 + yLid + 0.08;
+        if (env.solar_wm2 > 40) {
+        const rayLen = 0.06 + 0.07 * Math.min(1.0, env.solar_wm2 / 900);
+        [-L_ext * 0.25, 0, L_ext * 0.25].forEach(rx => {
+        envGroup.add(new THREE.ArrowHelper(new THREE.Vector3(0, -1, 0), new THREE.Vector3(rx, topY + rayLen, -W_ext * 0.12), rayLen, 0xf59e0b, 0.025, 0.015));
+        });
+        calloutTargets.push({ step: 0, side: "right", pos: new THREE.Vector3(0, topY + rayLen, -W_ext * 0.12), text: `☀ Solar: ${env.solar_wm2.toFixed(0)} W/m²`, color: "#f59e0b" });
+        }
+        if (f.q_w > 0.3) {
+        envGroup.add(new THREE.ArrowHelper(new THREE.Vector3(-1, 0, 0), new THREE.Vector3(L_ext/2 + 0.13, 0, 0), 0.095, 0xf43f5e, 0.026, 0.016));
+        calloutTargets.push({ step: 0, side: "right", pos: new THREE.Vector3(L_ext/2 + 0.13, 0.02, 0), text: `Heat In: ${f.q_w.toFixed(1)}W (${f.t_amb.toFixed(0)}°C)`, color: "#f43f5e" });
+        }
+        }
+        }
+        function update3DCallouts() {
+        const overlay = el("labels-overlay");
+        const svg = el("leader-svg");
+        if (!el("chk-labels").checked || !camera || !renderer) {
+        overlay.innerHTML = "";
+        svg.innerHTML = "";
+        return;
+        }
+        const wrap = el("viewport-wrap");
+        const W = wrap.clientWidth, H = wrap.clientHeight;
+        let html = "", lines = "";
+        const leftTags = [], rightTags = [];
+        calloutTargets.forEach(item => {
+        const p = item.pos.clone().project(camera);
+        if (p.z > 1) return;
+        const sx = (p.x * 0.5 + 0.5) * W;
+        const sy = (-p.y * 0.5 + 0.5) * H;
+        const rec = { ...item, sx, sy };
+        if (sx < W * 0.5) leftTags.push(rec);
+        else rightTags.push(rec);
+        });
+        function layoutSide(arr, isLeft) {
+        arr.sort((a, b) => a.sy - b.sy);
+        let prevY = 18;
+        arr.forEach(item => {
+        const ty = Math.max(prevY, Math.min(H - 28, item.sy));
+        prevY = ty + 25;
+        const tx = isLeft ? 88 : (W - 88);
+        const isHL = (activeStepHighlight > 0 && item.step === activeStepHighlight);
+        lines += `<line x1="${item.sx}" y1="${item.sy}" x2="${tx}" y2="${ty}" stroke="${item.color}" stroke-width="${isHL ? 2.2 : 1.2}" stroke-dasharray="3,2" opacity="0.9"/>`;
+        lines += `<circle cx="${item.sx}" cy="${item.sy}" r="${isHL ? 4.5 : 3}" fill="${item.color}" />`;
+        html += `<div class="callout-tag ${isHL ? 'highlight' : ''}" style="left:${tx}px; top:${ty}px; border-color:${item.color};">${item.text}</div>`;
+        });
+        }
+        layoutSide(leftTags, true);
+        layoutSide(rightTags, false);
+        svg.innerHTML = lines;
+        overlay.innerHTML = html;
+        }
+        function animateThree() {
+        requestAnimationFrame(animateThree);
+        if (!renderer) return;
+        Object.values(stepGroups).forEach(g => {
+        if (Math.abs(g.position.y) > 0.0005) {
+        g.position.y *= 0.82;
+        if (Math.abs(g.position.y) <= 0.0005) g.position.y = 0;
+        }
+        });
+        if (controls) {
+        controls.autoRotate = el("chk-orbit").checked;
+        controls.autoRotateSpeed = 2.4;
+        controls.update();
+        }
+        renderer.render(scene, camera);
+        update3DCallouts();
+        }
+        const STEP_META = [
+        { step: 1, msg: "Step 1/7 [Rose]: Placing Organ Payload Core...", parts: ["organ"] },
+        { step: 2, msg: "Step 2/7 [Sky Blue]: Sealing inside Sterile Preservation Canister...", parts: ["vessel"] },
+        { step: 3, msg: "Step 3/7 [White]: Fitting Antimicrobial Inner Liner...", parts: ["liner"] },
+        { step: 4, msg: "Step 4/7 [Cyan]: Slotting Bio-PCM Cooling Bricks...", parts: ["pcm"] },
+        { step: 5, msg: "Step 5/7 [Gold/Violet/Green]: Molding Multi-Layer Insulation Walls...", parts: ["layer1", "layer2", "layer3"] },
+        { step: 6, msg: "Step 6/7 [Slate]: Fitting Rugged Outer Case, Handles & Live OLED...", parts: ["shell"] },
+        { step: 7, msg: "Step 7/7 [Emerald]: Locking Silicone Gasket & Hinged Insulated Lid!", parts: ["gasket", "shell"] },
+        ];
+        function startStepByStepBuild() {
+        if (assemblyTimer) clearInterval(assemblyTimer);
+        assemblyStep = 0;
+        function nextStep() {
+        assemblyStep++;
+        activeStepHighlight = assemblyStep;
+        const meta = STEP_META[assemblyStep - 1];
+        el("step-status").textContent = meta.msg;
+        el("step-status").style.color = assemblyStep === 7 ? "var(--emerald)" : "var(--cyan)";
+        el("step-prog").style.width = `${(assemblyStep / 7) * 100}%`;
+        updateLegend(assemblyStep < 7 ? meta.parts : []);
+        rebuild3DContainer(assemblyStep);
+        if (assemblyStep >= 7) {
+        clearInterval(assemblyTimer);
+        assemblyTimer = null;
+        setTimeout(() => { activeStepHighlight = 0; }, 1200);
+        }
+        }
+        nextStep();
+        assemblyTimer = setInterval(nextStep, 1050);
+        }
+        function prepCanvas(canvas) {
+        const holder = canvas.parentElement;
+        const w = holder.clientWidth, h = holder.clientHeight;
+        if (w < 12 || h < 12) return null;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        const ctx = canvas.getContext("2d");
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+        return { ctx, w, h };
+        }
+        function drawLineChart(canvasId, seriesList, xVals, opts = {}) {
+        const c = prepCanvas(el(canvasId));
+        if (!c) return;
+        const { ctx, w, h } = c;
+        const pad = { l: 40, r: 10, t: 18, b: 22 };
+        const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+        let yMin = Infinity, yMax = -Infinity;
+        seriesList.forEach(s => s.data.forEach(v => { if (v < yMin) yMin = v; if (v > yMax) yMax = v; }));
+        if (opts.safeMin !== undefined) { yMin = Math.min(yMin, opts.safeMin - 1); yMax = Math.max(yMax, opts.safeMax + 1); }
+        if (opts.yZero) yMin = Math.min(0, yMin);
+        if (yMax - yMin < 1) { yMin -= 1; yMax += 1; }
+        const yPad = (yMax - yMin) * 0.08;
+        yMin -= yPad; yMax += yPad;
+
+        let xMin = Infinity, xMax = -Infinity;
+        seriesList.forEach(s => {
+        const xs = s.xData || xVals;
+        xs.forEach(x => { if (x < xMin) xMin = x; if (x > xMax) xMax = x; });
+        });
+        if (!isFinite(xMin)) { xMin = 0; xMax = 1; }
+        if (xMax === xMin) xMax = xMin + 1;
+
+        const toX = x => pad.l + ((x - xMin) / (xMax - xMin)) * pw;
+        const toY = y => pad.t + ph - ((y - yMin) / (yMax - yMin)) * ph;
+        ctx.strokeStyle = "rgba(148,163,184,0.14)";
+        ctx.lineWidth = 1;
+        ctx.fillStyle = "#8b9bb4";
+        ctx.font = "10px Consolas, monospace";
+        for (let i = 0; i <= 4; i++) {
+        const gy = pad.t + (ph * i) / 4;
+        const val = yMax - ((yMax - yMin) * i) / 4;
+        ctx.beginPath(); ctx.moveTo(pad.l, gy); ctx.lineTo(pad.l + pw, gy); ctx.stroke();
+        ctx.fillText(val.toFixed(1), 4, gy + 3);
+        }
+        for (let i = 0; i <= 4; i++) {
+        const gx = pad.l + (pw * i) / 4;
+        const xv = xMin + ((xMax - xMin) * i) / 4;
+        ctx.fillText(xv.toFixed(1) + "h", gx - 10, h - 5);
+        }
+        if (opts.safeMin !== undefined) {
+        const y1 = toY(opts.safeMax), y2 = toY(opts.safeMin);
+        ctx.fillStyle = "rgba(16, 185, 129, 0.14)";
+        ctx.fillRect(pad.l, y1, pw, y2 - y1);
+        }
+        seriesList.forEach(s => {
+        const xs = s.xData || xVals;
+        ctx.strokeStyle = s.color;
+        ctx.lineWidth = s.width || 2;
+        ctx.setLineDash(s.dash || []);
+        ctx.beginPath();
+        s.data.forEach((yv, i) => {
+        const px = toX(xs[i]), py = toY(yv);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        });
+        ctx.stroke();
+        });
+        ctx.setLineDash([]);
+        if (opts.cursorX !== undefined) {
+        const cx = toX(opts.cursorX);
+        ctx.strokeStyle = "rgba(255,255,255,0.75)";
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath(); ctx.moveTo(cx, pad.t); ctx.lineTo(cx, pad.t + ph); ctx.stroke();
+        ctx.setLineDash([]);
+        }
+        let lx = pad.l + 6, ly = pad.t + 2;
+        ctx.font = "10px Segoe UI, sans-serif";
+        seriesList.forEach(s => {
+        const tw = ctx.measureText(s.label).width + 24;
+        if (lx + tw > w - 8 && lx > pad.l + 6) {
+        lx = pad.l + 6;
+        ly += 13;
+        }
+        ctx.fillStyle = s.color;
+        ctx.fillRect(lx, ly, 10, 3);
+        ctx.fillStyle = "#e2e8f0";
+        ctx.fillText(s.label, lx + 14, ly + 5);
+        lx += tw;
+        });
+        }
+        function drawBarChart(canvasId, labels, values, colors, yFixedMax = null) {
+        const c = prepCanvas(el(canvasId));
+        if (!c) return;
+        const { ctx, w, h } = c;
+        const pad = { l: 36, r: 10, t: 16, b: 24 };
+        const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+        const vMax = yFixedMax || (Math.max(...values) * 1.18 || 10);
+        ctx.strokeStyle = "rgba(148,163,184,0.14)";
+        ctx.fillStyle = "#8b9bb4";
+        ctx.font = "10px Consolas";
+        for (let i = 0; i <= 3; i++) {
+        const gy = pad.t + (ph * i) / 3;
+        ctx.beginPath(); ctx.moveTo(pad.l, gy); ctx.lineTo(pad.l + pw, gy); ctx.stroke();
+        ctx.fillText((vMax * (1 - i / 3)).toFixed(0), 4, gy + 3);
+        }
+        const slot = pw / Math.max(1, labels.length);
+        const bw = Math.min(44, slot * 0.55);
+        labels.forEach((lbl, i) => {
+        const bh = (values[i] / vMax) * ph;
+        const bx = pad.l + slot * i + (slot - bw) / 2;
+        const by = pad.t + ph - bh;
+        ctx.fillStyle = colors[i];
+        ctx.fillRect(bx, by, bw, bh);
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#f1f5f9";
+        ctx.font = "bold 10px Consolas";
+        ctx.fillText(values[i].toFixed(1), bx + bw / 2, by - 4);
+        const shortLbl = lbl.length > 11 ? lbl.slice(0, 10) + "…" : lbl;
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "9.5px Segoe UI";
+        ctx.fillText(shortLbl, bx + bw / 2, h - 7);
+        ctx.textAlign = "left";
+        });
+        }
+        function turboColor(t) {
+        t = Math.max(0, Math.min(1, t));
+        const stops = [
+        [0.00, [18, 45, 145]],
+        [0.25, [0, 195, 255]],
+        [0.50, [34, 215, 110]],
+        [0.75, [255, 195, 0]],
+        [1.00, [244, 63, 94]],
+        ];
+        for (let i = 0; i < stops.length - 1; i++) {
+        if (t >= stops[i][0] && t <= stops[i + 1][0]) {
+        const f = (t - stops[i][0]) / (stops[i + 1][0] - stops[i][0]);
+        const c1 = stops[i][1], c2 = stops[i + 1][1];
+        return [
+        Math.round(c1[0] + f * (c2[0] - c1[0])),
+        Math.round(c1[1] + f * (c2[1] - c1[1])),
+        Math.round(c1[2] + f * (c2[2] - c1[2])),
+        ];
+        }
+        }
+        return [244, 63, 94];
+        }
+        function drawHeatmap(canvasId, field, vmax) {
+        const c = prepCanvas(el(canvasId));
+        if (!c) return;
+        const { ctx, w, h } = c;
+        const rows = field.length, cols = field[0].length;
+        const padR = 36;
+        const gw = w - padR - 8, gh = h - 8;
+        const cw = gw / cols, ch = gh / rows;
+        for (let r = 0; r < rows; r++) {
+        for (let col = 0; col < cols; col++) {
+        const val = field[rows - 1 - r][col];
+        const [R, G, B] = turboColor(val / vmax);
+        ctx.fillStyle = `rgb(${R},${G},${B})`;
+        ctx.fillRect(4 + col * cw, 4 + r * ch, cw + 0.6, ch + 0.6);
+        }
+        }
+        const bx = w - padR + 4, bw = 10;
+        for (let y = 0; y < gh; y++) {
+        const [R, G, B] = turboColor(1 - y / gh);
+        ctx.fillStyle = `rgb(${R},${G},${B})`;
+        ctx.fillRect(bx, 4 + y, bw, 1.5);
+        }
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "9.5px Consolas";
+        ctx.fillText(vmax.toFixed(0) + "°", bx + 13, 12);
+        ctx.fillText((vmax / 2).toFixed(0) + "°", bx + 13, 4 + gh / 2);
+        ctx.fillText("0°", bx + 13, 4 + gh);
+        }
+        function renderAllCharts() {
+        if (!latestData) return;
+        const { sim, pcm } = latestData;
+        const frames = sim.heatmap_frames;
+        const f = frames[Math.max(0, Math.min(frames.length - 1, currentFrameIdx))];
+        el("hm-time-lbl").textContent = `t = ${f.hr.toFixed(1)}h`;
+        el("scrub-info").textContent = `t = ${f.hr.toFixed(1)}h | Organ: ${f.t_box.toFixed(2)}°C | Amb: ${f.t_amb.toFixed(1)}°C | PCM: ${f.melt_pct.toFixed(0)}%`;
+        const tempSeries = [
+        { label: "Organ (°C)", data: sim.t_box, color: "#22d3ee", width: 2.4 },
+        { label: "Ambient (°C)", data: sim.t_amb, color: "#f59e0b", width: 1.5, dash: [4, 3] },
+        ];
+        if (pcm.enabled) tempSeries.push({ label: "PCM (°C)", data: sim.t_pcm, color: "#a78bfa", width: 1.8, dash: [6, 3] });
+        drawLineChart("chart-temp", tempSeries, sim.times_hr, { safeMin: sim.safe_min, safeMax: sim.safe_max, cursorX: f.hr });
+        drawLineChart("chart-flux", [
+        { label: "Net", data: sim.q_total_w, color: "#22d3ee", width: 2.1 },
+        { label: "Conv", data: sim.q_conv_w, color: "#10b981", width: 1.5 },
+        { label: "Rad", data: sim.q_rad_w, color: "#f43f5e", width: 1.5 },
+        ], sim.times_hr, { yZero: true, cursorX: f.hr });
+        const vmax = Math.max(...sim.t_amb, 22) + 2;
+        drawHeatmap("chart-heatmap", f.field, vmax);
+
+        // USER-DEFINED COMPARISON TAB
+        const { list, best } = evaluateUserDesigns();
+        renderSavedPills(list);
+        if (savedDesigns.length === 0) {
+        el("comp-winner-txt").textContent = "Save 2+ designs using \"Save Current Design\" to compare your own models!";
+        } else if (savedDesigns.length === 1) {
+        el("comp-winner-txt").textContent = `1 saved — comparing with Current Live (Best: ${best.name} • ${best.score}/100)`;
+        } else {
+        el("comp-winner-txt").textContent = `★ BEST: ${best.name} | Score: ${best.score}/100 | Hold: ${best.safe_hold_hr}h | ${best.mass_kg}kg | $${best.cost_usd}`;
+        }
+        if (list.length > 0) {
+        drawLineChart(
+        "chart-comp-curves",
+        list.map(r => ({
+        label: `${r.name} (${r.final_temp_c}°C)`,
+        data: r.t_box,
+        xData: r.times_hr,
+        color: r.color,
+        width: r.isLive ? 1.8 : 2.3,
+        dash: r.isLive ? [5, 3] : []
+        })),
+        list[0].times_hr,
+        { safeMin: sim.safe_min, safeMax: sim.safe_max }
+        );
+        drawBarChart("chart-comp-heat", list.map(r => r.name), list.map(r => r.total_heat_kj), list.map(r => r.color));
+        drawBarChart("chart-comp-score", list.map(r => r.name), list.map(r => r.score), list.map(r => r.color), 105);
+        }
+        }
+
+        document.querySelectorAll("aside input, aside select").forEach(inp => {
+        if (inp.id === "inp-design-name") return;
+        inp.addEventListener("input", () => {
+        if (inp.id === "inp-pcm-preset") {
+        const p = inp.value;
+        el("inp-pcm-en").checked = true;
+        if (p === "ice") { el("inp-pcm-mass").value = 1.5; el("inp-pcm-tmelt").value = 0.0; el("inp-pcm-latent").value = 334; }
+        else if (p === "rt5") { el("inp-pcm-mass").value = 1.8; el("inp-pcm-tmelt").value = 5.0; el("inp-pcm-latent").value = 250; }
+        else { el("inp-pcm-mass").value = 1.5; el("inp-pcm-tmelt").value = 4.5; el("inp-pcm-latent").value = 220; }
+        }
+        scheduleSimulate();
+        });
+        });
+
+        el("btn-save-design").addEventListener("click", saveCurrentDesign);
+        el("btn-save-design-tab").addEventListener("click", saveCurrentDesign);
+        el("btn-clear-designs").addEventListener("click", () => {
+        savedDesigns = [];
+        persistSavedDesigns();
+        renderAllCharts();
+        updateReportText();
+        });
+        el("inp-criteria").addEventListener("change", () => {
+        renderAllCharts();
+        updateReportText();
+        });
+
+        el("seg-layers").querySelectorAll(".seg-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+        el("seg-layers").querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        scheduleSimulate();
+        });
+        });
+        el("seg-view").querySelectorAll(".seg-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+        el("seg-view").querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        viewMode = btn.dataset.val;
+        rebuild3DContainer();
+        });
+        });
+        el("seg-tabs").querySelectorAll(".seg-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+        el("seg-tabs").querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelectorAll(".tab-content").forEach(t => t.classList.remove("active"));
+        el("tab-" + btn.dataset.tab).classList.add("active");
+        setTimeout(renderAllCharts, 25);
+        });
+        });
+        el("chk-labels").addEventListener("change", update3DCallouts);
+        el("chk-vectors").addEventListener("change", rebuild3DContainer);
+        el("inp-scrub").addEventListener("input", () => {
+        currentFrameIdx = parseInt(el("inp-scrub").value);
+        rebuild3DContainer();
+        renderAllCharts();
+        });
+        el("btn-step-build").addEventListener("click", startStepByStepBuild);
+        el("btn-timelapse").addEventListener("click", () => {
+        if (timelapseTimer) {
+        clearInterval(timelapseTimer);
+        timelapseTimer = null;
+        el("btn-timelapse").textContent = "⚡ Play Timelapse";
+        return;
+        }
+        currentFrameIdx = 0;
+        el("btn-timelapse").textContent = "⏸ Pause Timelapse";
+        timelapseTimer = setInterval(() => {
+        const maxF = latestData.sim.heatmap_frames.length - 1;
+        el("inp-scrub").value = currentFrameIdx;
+        rebuild3DContainer();
+        renderAllCharts();
+        if (currentFrameIdx >= maxF) {
+        clearInterval(timelapseTimer);
+        timelapseTimer = null;
+        el("btn-timelapse").textContent = "⚡ Play Timelapse";
+        } else {
+        currentFrameIdx++;
+        }
+        }, 190);
+        });
+        el("btn-reset").addEventListener("click", () => {
+        el("inp-len").value = 32; el("inp-wid").value = 26; el("inp-hei").value = 26;
+        el("inp-mat").value = "Polyurethane Foam (PU)"; el("inp-thick").value = 4.0;
+        el("seg-layers").querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b.dataset.val === "1"));
+        el("inp-pcm-en").checked = true; el("inp-pcm-mass").value = 1.5; el("inp-pcm-tmelt").value = 4.5; el("inp-pcm-latent").value = 220;
+        el("inp-use-trans").checked = true; el("inp-amb").value = 32; el("inp-delay").value = 0; el("inp-solar").value = 250; el("inp-hout").value = 12; el("inp-dur").value = 8;
+        assemblyStep = 7;
+        activeStepHighlight = 0;
+        scheduleSimulate();
+        });
+        el("btn-dl-report").addEventListener("click", () => {
+        const blob = new Blob([el("report-box").value], { type: "text/plain;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "OrganSafe_Engineering_Report.txt";
+        a.click();
+        });
+        el("btn-copy-report").addEventListener("click", () => {
+        navigator.clipboard.writeText(el("report-box").value);
+        el("btn-copy-report").textContent = "Copied ✓";
+        setTimeout(() => el("btn-copy-report").textContent = "Copy Report", 1500);
+        });
+        window.addEventListener("resize", renderAllCharts);
+        window.addEventListener("load", () => {
+        persistSavedDesigns();
+        initThreeJS();
+        updateSliderReadouts();
+        runSimulationAPI();
+        });
+    </script>
+</body>
+</html>
